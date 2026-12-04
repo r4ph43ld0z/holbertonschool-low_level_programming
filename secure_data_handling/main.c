@@ -51,7 +51,6 @@ static void cmd_add(store_t *st, char *id, char *uid_s, char *data_s)
 	}
 
 	if (!store_add(st, s)) {
-		session_destroy(s);
 		puts("NO");
 		return;
 	}
@@ -147,7 +146,6 @@ int main(void)
 			cmd_get(&st, a);
 		} else if (strcmp(cmd, "SET") == 0) {
 			a = strtok(NULL, " ");
-			b = strtok(NULL, ""); /* rest of line as data */
 			cmd_set(&st, a, b);
 		} else if (strcmp(cmd, "DEL") == 0) {
 			a = strtok(NULL, " ");
