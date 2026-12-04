@@ -1,0 +1,10 @@
+ADD alpha 100 hello
+ADD beta 200 world
+ADD alpha 300 duplicate
+GET alpha
+SET alpha updated
+GET alpha
+DEL beta
+GET beta
+CLEAR
+EXIT

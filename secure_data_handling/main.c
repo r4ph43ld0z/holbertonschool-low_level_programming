@@ -1,9 +1,10 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "store.h"
 
-/*
+/**
  * Deterministic command-driven program for automated checker scenarios.
  *
  * Commands (one per line):
@@ -50,6 +51,7 @@ static void cmd_add(store_t *st, char *id, char *uid_s, char *data_s)
 	}
 
 	if (!store_add(st, s)) {
+		session_destroy(s);
 		puts("NO");
 		return;
 	}
